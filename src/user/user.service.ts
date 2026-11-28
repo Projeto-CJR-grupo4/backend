@@ -33,8 +33,22 @@ export class UserService {
         },
       });
     } catch (error) {
-      throw error;
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        const campos = error.meta?.target;
+
+        if (Array.isArray(campos) && campos.includes('username')) {
+            throw new ConflictException('Este username já está cadastrado.');
+        }
+
+        if (Array.isArray(campos) && campos.includes('email')) {
+            throw new ConflictException('Este e-mail já está cadastrado.');
+        }
+
+        throw new ConflictException('Username ou e-mail já cadastrado.');
     }
+
+    throw error;
+}
   }
 
   async findAll() {
