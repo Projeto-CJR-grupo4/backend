@@ -5,7 +5,7 @@ export class CreateStoreRatingDto {
   store_id: number;
 
   @IsInt()
-  @Min(1)
+  @Min(0)
   @Max(5)
   rating: number;
 
