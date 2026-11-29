@@ -6,7 +6,6 @@ O frontend está em [Projeto-CJR-grupo4/frontend](https://github.com/Projeto-CJR
 
 ## Stack
 
- ### Tecnologias 
  NestJS e TypeScript -> API  
  Prisma e SQLite -> Banco  
  JWT e bcrypt -> Autenticação  
@@ -15,8 +14,8 @@ O frontend está em [Projeto-CJR-grupo4/frontend](https://github.com/Projeto-CJR
 ## Estado atual
 
 - **Usuários**: cadastro, login com JWT, edição do perfil, foto de perfil, troca de senha e exclusão da conta.
-- **Lojas**: Upload de logo, banner e foto. Só o dono pode editar ou excluir.
-- **Produtos**: Podem ter até 4 fotos por produto. Só o dono da loja pode criar, editar ou excluir.
+- **Lojas**: criação, edição e exclusão, com upload de logo, banner e foto. Só o dono pode editar ou excluir.
+- **Produtos**: cadastro com até 4 fotos. Só o dono da loja pode criar, editar ou excluir.
 - **Categorias**: categorias e subcategorias (`parent_category_id`).
 - **Avaliações**: avaliações de lojas e de produtos, com comentários.
 
