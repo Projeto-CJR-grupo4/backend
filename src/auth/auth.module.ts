@@ -7,10 +7,14 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { UserModule } from '../user/user.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { PrismaModule } from '../prisma/prisma.module';
+import { PasswordResetService } from './password-reset.service';
+import { EmailService } from './email.service';
 
 @Module({
   imports: [
     UserModule,
+    PrismaModule,
     PassportModule,
 
     JwtModule.registerAsync({
@@ -28,6 +32,6 @@ import { AuthService } from './auth.service';
   ],
 
   controllers: [AuthController],
-  providers: [AuthService, LocalStrategy, JwtStrategy],
+  providers: [AuthService, LocalStrategy, JwtStrategy, PasswordResetService, EmailService],
 })
 export class AuthModule { }
