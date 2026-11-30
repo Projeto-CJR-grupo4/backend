@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  Int      @id @default(autoincrement())
+  username            String   @unique
+  name                String
+  email               String   @unique
+  password_hash       String
+  profile_picture_url String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  stores          Stores[]
+  passwordResets  PasswordReset[]
+  storeRatings    StoreRating[]
+  productRatings  ProductRatings[]
+  ratingComments  RatingComments[]
+}
+
+model PasswordReset {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  code      String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Categories {
+  id                 Int     @id @default(autoincrement())
+  name               String
+  icon_url           String?
+  parent_category_id Int?
+
+  parent   Categories?  @relation("CategoryHierarchy", fields: [parent_category_id], references: [id])
+  children Categories[] @relation("CategoryHierarchy")
+
+  store    Stores[]
+  products Product[]
+}
+
+model Stores {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  category_id Int
+  name        String
+  description String?
+  logo_url    String?
+  banner_url  String?
+  sticker_url String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  category Categories @relation(fields: [category_id], references: [id])
+
+  products Product[]
+  ratings  StoreRating[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  store_id    Int
+  category_id Int
+  name        String
+  description String?
+  price       Decimal  
+  stock       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  store    Stores     @relation(fields: [store_id], references: [id], onDelete: Cascade)
+  category Categories @relation(fields: [category_id], references: [id])
+
+  images         ProductImages[]
+  productRatings ProductRatings[]
+}
+
+model ProductImages {
+  id         Int    @id @default(autoincrement())
+  product_id Int
+  image_url  String
+  order      Int
+
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+}
+
+model StoreRating {
+  id        Int      @id @default(autoincrement())
+  user_id   Int
+  store_id  Int
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  store Stores @relation(fields: [store_id], references: [id], onDelete: Cascade)
+
+  comments RatingComments[]
+}
+
+model ProductRatings {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  product_id Int
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  comments RatingComments[]
+}
+
+model RatingComments {
+  id                Int      @id @default(autoincrement())
+  user_id           Int
+  store_rating_id   Int?
+  product_rating_id Int?
+  content           String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user          User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  storeRating   StoreRating?    @relation(fields: [store_rating_id], references: [id], onDelete: Cascade)
+  productRating ProductRatings? @relation(fields: [product_rating_id], references: [id], onDelete: Cascade)
+}
