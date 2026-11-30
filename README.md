@@ -6,20 +6,21 @@ O frontend está em [Projeto-CJR-grupo4/frontend](https://github.com/Projeto-CJR
 
 ## Stack
 
- NestJS e TypeScript -> API  
- Prisma e SQLite -> Banco  
- JWT e bcrypt -> Autenticação  
- Multer -> Upload de imagens  
+NestJS e TypeScript -> API  
+Prisma e SQLite -> Banco  
+JWT e bcrypt -> Autenticação  
+Multer -> Upload de imagens  
 
 ## Estado atual
 
 - **Usuários**: cadastro, login com JWT, edição do perfil, foto de perfil, troca de senha e exclusão da conta.
+- **Recuperação de senha**: código que vale por 15 minutos, só pode ser usado uma vez e fica salvo com hash. O envio é simulado: em desenvolvimento, o código aparece no terminal.
 - **Lojas**: criação, edição e exclusão, com upload de logo, banner e foto. Só o dono pode editar ou excluir.
 - **Produtos**: cadastro com até 4 fotos. Só o dono da loja pode criar, editar ou excluir.
 - **Categorias**: categorias e subcategorias (`parent_category_id`).
-- **Avaliações**: avaliações de lojas e de produtos, com comentários.
+- **Avaliações**: notas de 0 a 5 para lojas e produtos, com comentários.
 
-As rotas de leitura (listar lojas, produtos, categorias e avaliações) são públicas. As outras precisam do header `Authorization: Bearer <token>`.
+São públicas as rotas de cadastro, login, recuperação de senha e consulta do perfil público, além das listagens de lojas, produtos, categorias e avaliações. Também dá para consultar cada loja, produto e avaliação sem login. As outras rotas precisam do header `Authorization: Bearer <token>`.
 
 ## Como rodar
 
@@ -42,14 +43,16 @@ No `.env`, troque o `JWT_SECRET` por um valor seu.
 ```text
 prisma/            schema do banco e migrations
 src/
-  auth/            login, JWT e rotas públicas (@IsPublic)
+  auth/            login, JWT, recuperação de senha e rotas públicas (@IsPublic)
   user/            usuários e foto de perfil
   lojas/           lojas e upload das imagens da loja
   produtos/        produtos e upload das fotos
+  product-images/  registros das imagens dos produtos
   categorias/      categorias e subcategorias
   store-ratings/   avaliações de lojas
   product-ratings/ avaliações de produtos
   rating-comments/ comentários das avaliações
+  prisma/          conexão com o banco (PrismaService)
 uploads/           imagens enviadas (fica fora do Git)
 ```
 
